@@ -1,0 +1,47 @@
+{
+  "name": "gedankenwerk",
+  "productName": "Gedankenwerk",
+  "version": "1.0.0",
+  "description": "Gedankenwerk – Mindmaps erstellen",
+  "main": "main.js",
+  "author": "Gedankenwerk",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "44.9.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "de.gedankenwerk.app",
+    "productName": "Gedankenwerk",
+    "copyright": "Gedankenwerk",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "app/**/*", "build/icon.png"],
+    "asar": true,
+    "publish": null,
+    "win": {
+      "target": [ { "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] } ],
+      "icon": "build/icon.ico",
+      "legalTrademarks": "Gedankenwerk"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gedankenwerk",
+      "uninstallDisplayName": "Gedankenwerk",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerLanguages": ["de_DE"],
+      "language": "1031",
+      "artifactName": "Gedankenwerk-Setup-${version}.exe"
+    },
+    "portable": { "artifactName": "Gedankenwerk-${version}-Portable.exe" }
+  }
+}

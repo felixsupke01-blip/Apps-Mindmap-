@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gedankenwerk Mindmap</title>
+<meta name="description" content="Gedankenwerk – Mindmaps erstellen mit Layouts, Themes, Aufgaben, Notizen, Präsentation und Export.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="app" class="with-panel">
+  <header id="topbar">
+    <div class="brand" title="Gedankenwerk">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5" fill="var(--accent)"/><path d="M21 14c3-1 4-5 7-5M21 18c3 1 4 5 7 5M11 14c-3-1-4-5-7-5M11 18c-3 1-4 5-7 5" stroke="var(--accent)" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="28" cy="9" r="2.4" fill="var(--accent-2)"/><circle cx="28" cy="23" r="2.4" fill="var(--accent-3)"/><circle cx="4" cy="9" r="2.4" fill="var(--accent-3)"/><circle cx="4" cy="23" r="2.4" fill="var(--accent-2)"/></svg>
+      <span>Gedankenwerk</span>
+    </div>
+    <input id="map-title" class="title-inp" type="text" aria-label="Titel der Mindmap" spellcheck="false">
+    <nav id="menubar" aria-label="Hauptmenü">
+      <button type="button" class="menubtn" data-menu="file">Datei</button>
+      <button type="button" class="menubtn" data-menu="edit">Bearbeiten</button>
+      <button type="button" class="menubtn" data-menu="insert">Einfügen</button>
+      <button type="button" class="menubtn" data-menu="format">Format</button>
+      <button type="button" class="menubtn" data-menu="view">Ansicht</button>
+      <button type="button" class="menubtn" data-menu="ai">KI</button>
+      <button type="button" class="menubtn" data-menu="help">Hilfe</button>
+    </nav>
+    <button type="button" class="icon-btn mobile-menu" data-drop="menu" data-ic="menu" aria-label="Menü"></button>
+    <div class="grow"></div>
+    <div class="tb-group">
+      <button type="button" class="icon-btn" id="btn-undo" data-cmd="undo" data-ic="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"></button>
+      <button type="button" class="icon-btn" id="btn-redo" data-cmd="redo" data-ic="redo" title="Wiederholen (Strg+Y)" aria-label="Wiederholen"></button>
+    </div>
+    <div class="tb-group hide-sm">
+      <button type="button" class="btn ghost" data-cmd="library" data-ic="folder" title="Meine Mindmaps (Strg+O)">Mindmaps</button>
+      <button type="button" class="btn ghost" data-cmd="export" data-ic="download" title="Exportieren (Strg+E)">Export</button>
+    </div>
+    <button type="button" class="icon-btn" id="btn-dark" data-cmd="dark" title="Helles/dunkles Design" aria-label="Design umschalten"></button>
+  </header>
+
+  <div id="toolbar" role="toolbar" aria-label="Werkzeuge">
+    <button type="button" class="tool" data-cmd="child" data-ic="child" title="Unterthema (Tab)"><span>Unterthema</span></button>
+    <button type="button" class="tool" data-cmd="sibling" data-ic="sibling" title="Nebenthema (Enter)"><span>Nebenthema</span></button>
+    <button type="button" class="tool hide-md lbl-opt" data-cmd="float" data-ic="float" title="Freies Thema (Doppelklick auf Fläche)"><span>Frei</span></button>
+    <i class="tb-sep"></i>
+    <button type="button" class="tool hide-md lbl-opt" data-cmd="relation" data-ic="relation" title="Beziehung (Alt+R)" data-needsel><span>Beziehung</span></button>
+    <button type="button" class="tool hide-md lbl-opt" data-cmd="boundary" data-ic="boundary" title="Rahmen (Alt+B)" data-needsel><span>Rahmen</span></button>
+    <i class="tb-sep hide-md"></i>
+    <button type="button" class="tool lbl-opt" data-cmd="note" data-ic="note" title="Notiz (Alt+N)" data-needsel><span>Notiz</span></button>
+    <button type="button" class="tool hide-md lbl-opt" data-cmd="link" data-ic="link" title="Link (Alt+L)" data-needsel><span>Link</span></button>
+    <button type="button" class="tool hide-md lbl-opt" data-cmd="image" data-ic="image" title="Bild (Alt+I)"><span>Bild</span></button>
+    <button type="button" class="tool lbl-opt" data-cmd="emoji" data-ic="smile" title="Icons & Sticker (Alt+E)" data-needsel><span>Icons</span></button>
+    <button type="button" class="tool lbl-opt" data-cmd="task" data-ic="task" title="Aufgabe (Alt+T)" data-needsel><span>Aufgabe</span></button>
+    <button type="button" class="tool lbl-opt" data-drop="priority" data-ic="flag" title="Priorität (Alt+1…6)" data-needsel><span>Priorität</span></button>
+    <i class="tb-sep"></i>
+    <button type="button" class="tool hide-md lbl-opt" id="btn-focus" data-cmd="focus" data-ic="focus" title="Fokus auf Zweig (Strg+Umschalt+F)"><span>Fokus</span></button>
+    <button type="button" class="tool show-md" data-drop="more" data-ic="menu" title="Mehr"><span>Mehr</span></button>
+    <div class="grow"></div>
+    <button type="button" class="tool drop" data-drop="layout" data-ic="layout" title="Layout"><span id="tb-layout-label">Layout</span></button>
+    <button type="button" class="tool drop" data-drop="theme" data-ic="palette" title="Theme"><span id="tb-theme-label">Theme</span></button>
+    <button type="button" class="tool ai-only accent" data-cmd="ai" data-ic="sparkles" title="KI-Assistent (Alt+G)" hidden><span>KI</span></button>
+    <i class="tb-sep"></i>
+    <button type="button" class="icon-btn" data-cmd="search" data-ic="search" title="Suchen (Strg+F)" aria-label="Suchen"></button>
+    <button type="button" class="icon-btn" id="btn-outline" data-cmd="outline" data-ic="outline" title="Gliederung" aria-label="Gliederung"></button>
+    <button type="button" class="icon-btn" id="btn-panel" data-cmd="panel" data-ic="panel" title="Format-Seitenleiste" aria-label="Format-Seitenleiste"></button>
+    <button type="button" class="icon-btn" data-cmd="present" data-ic="play" title="Präsentation (F5)" aria-label="Präsentation"></button>
+    <button type="button" class="icon-btn hide-sm" data-cmd="fullscreen" data-ic="maximize" title="Vollbild" aria-label="Vollbild"></button>
+  </div>
+
+  <main id="main">
+    <aside id="outline" aria-label="Gliederung">
+      <div class="side-head">
+        <h2>Gliederung</h2>
+        <button type="button" class="icon-btn sm" id="ol-expand" data-ic="expand" data-size="16" title="Alle ausklappen" aria-label="Alle ausklappen"></button>
+        <button type="button" class="icon-btn sm" id="ol-collapse" data-ic="collapse" data-size="16" title="Alle einklappen" aria-label="Alle einklappen"></button>
+        <button type="button" class="icon-btn sm" id="ol-close" data-ic="x" data-size="16" title="Schließen" aria-label="Gliederung schließen"></button>
+      </div>
+      <div id="outline-list"></div>
+      <p class="side-foot">Enter = neues Thema · Tab / Umschalt+Tab = Ebene · Alt+↑↓ = verschieben</p>
+    </aside>
+
+    <section id="stage" tabindex="0" aria-label="Mindmap-Fläche">
+      <svg id="canvas" role="application" aria-label="Mindmap">
+        <defs id="defs"></defs>
+        <g id="vp"><g id="L-bnd"></g><g id="L-conn"></g><g id="L-rel"></g><g id="L-nodes"></g><g id="L-over"></g></g>
+      </svg>
+      <textarea id="editor" spellcheck="true" lang="de" aria-label="Thema bearbeiten" rows="1"></textarea>
+      <div id="breadcrumbs" hidden></div>
+      <div id="searchbar" hidden>
+        <div class="sb-row">
+          <button type="button" class="icon-btn sm" id="search-toggle-r" data-ic="chev" data-size="14" title="Ersetzen ein-/ausblenden" aria-label="Ersetzen ein-/ausblenden"></button>
+          <input id="search-q" class="inp" type="search" placeholder="Suchen… (#tag für Tags)" aria-label="Suchbegriff">
+          <span id="search-count"></span>
+          <button type="button" class="icon-btn sm" id="search-prev" data-ic="expand" data-size="16" title="Vorheriger (Umschalt+Enter)" aria-label="Vorheriger Treffer"></button>
+          <button type="button" class="icon-btn sm" id="search-next" data-ic="collapse" data-size="16" title="Nächster (Enter)" aria-label="Nächster Treffer"></button>
+          <button type="button" class="icon-btn sm" id="search-close" data-ic="x" data-size="16" title="Schließen (Esc)" aria-label="Suche schließen"></button>
+        </div>
+        <div class="sb-row sb-replace">
+          <input id="search-r" class="inp" type="text" placeholder="Ersetzen durch…" aria-label="Ersetzen durch">
+          <button type="button" class="btn sm" id="search-rep">Ersetzen</button>
+          <button type="button" class="btn sm" id="search-repall">Alle</button>
+        </div>
+        <div class="sb-row sb-opts">
+          <label><input type="checkbox" id="search-notes" checked> Notizen durchsuchen</label>
+          <label><input type="checkbox" id="search-cs"> Groß/klein beachten</label>
+        </div>
+      </div>
+      <div id="hint" role="status"></div>
+      <div id="tooltip" role="tooltip"></div>
+      <div id="minimap-wrap"><canvas id="minimap" width="190" height="120" aria-label="Minikarte"></canvas></div>
+      <div id="zoombar">
+        <button type="button" class="icon-btn sm" data-cmd="zoomout" data-ic="zout" data-size="16" title="Verkleinern" aria-label="Verkleinern"></button>
+        <button type="button" class="zoom-val" id="zoom-val" data-drop="zoom" title="Zoomstufe">100%</button>
+        <button type="button" class="icon-btn sm" data-cmd="zoomin" data-ic="zin" data-size="16" title="Vergrößern" aria-label="Vergrößern"></button>
+        <button type="button" class="icon-btn sm" data-cmd="fit" data-ic="fit" data-size="16" title="Alles einpassen (Strg+0)" aria-label="Alles einpassen"></button>
+      </div>
+      <div id="present-bar">
+        <div id="present-note" class="md" hidden></div>
+        <div class="pb-row">
+          <button type="button" class="icon-btn" id="present-prev" data-ic="arrowLeft" aria-label="Zurück"></button>
+          <span id="present-count"></span>
+          <span id="present-title"></span>
+          <button type="button" class="icon-btn" id="present-all" data-ic="fit" title="Übersicht (O)" aria-label="Übersicht"></button>
+          <button type="button" class="icon-btn" id="present-next" data-ic="arrowRight" aria-label="Weiter"></button>
+          <button type="button" class="btn sm" id="present-exit">Beenden</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="panel" aria-label="Format">
+      <div class="side-head" id="panel-tabs" role="tablist">
+        <button type="button" data-tab="style" role="tab">Thema</button>
+        <button type="button" data-tab="content" role="tab">Inhalt</button>
+        <button type="button" data-tab="map" role="tab">Karte</button>
+        <button type="button" class="icon-btn sm" id="panel-close" data-ic="x" data-size="16" title="Schließen" aria-label="Seitenleiste schließen"></button>
+      </div>
+      <div id="panel-body"></div>
+    </aside>
+  </main>
+
+  <footer id="statusbar">
+    <span id="st-count"></span>
+    <span id="st-filter" class="st-chip" hidden></span>
+    <div class="grow"></div>
+    <span class="st-hint hide-sm">Doppelklick: bearbeiten · Tab: Unterthema · Rechtsklick: Optionen · ? Tastenkürzel</span>
+    <span id="st-saved"></span>
+  </footer>
+</div>
+<div id="dialogs"></div>
+<div id="toasts" aria-live="polite"></div>
+<script>/*__JS__*/</script>
+</body>
+</html>
