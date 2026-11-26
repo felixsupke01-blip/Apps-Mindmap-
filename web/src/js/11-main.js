@@ -89,6 +89,7 @@ function bindUI() {
     b.classList.add('open', 'menubtn');
     showMenu(DROPDOWNS[b.dataset.drop](), r.left, r.bottom + 4);
   }));
+  $('#example-close').addEventListener('click', () => closeExample());
   $$('.mode-switch [data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   $$('[data-cmd]').forEach(b => b.addEventListener('click', () => { const f = COMMANDS[b.dataset.cmd]; if (f) f(); }));
   $$('#panel-tabs button').forEach(b => b.addEventListener('click', () => openPanelTab(b.dataset.tab)));
@@ -168,10 +169,12 @@ function init() {
   if (last) m = Store.load(last);
   if (!m) { const ix = Store.index(); if (ix.length) m = Store.load(ix[0].id); }
   const first = !m;
-  if (!m) { m = welcomeMap(); S.autoWelcome = m.id; }
+  if (!m) { m = isSimple() ? blankMap() : welcomeMap(); S.autoWelcome = m.id; }
+  else if (isSimple() && isExample(m)) { const other = Store.index().find(x => x.id !== m.id && !isExample(x)); m = other ? Store.load(other.id) : m; }
   openMapObject(m, { fresh: first });
   applyLayoutPrefs();
-  if (first) setTimeout(() => toast('Willkommen! Doppelklicke ein Thema zum Bearbeiten – Tab fügt ein Unterthema hinzu.', 'info', 6500), 600);
+  setTimeout(() => fitView(false), 30); // nach dem Ein-/Ausblenden der Seitenleisten zentrieren
+  if (first) { if (isSimple() && S.map) selectOnly(S.map.root.id, { reveal: false }); setTimeout(() => toast(isSimple() ? 'Tippe einfach los, um das zentrale Thema zu benennen – Tab fügt ein Unterthema hinzu.' : 'Willkommen! Doppelklicke ein Thema zum Bearbeiten – Tab fügt ein Unterthema hinzu.', 'info', 6500), 600); }
   setStatusSaved(true);
   if (document.fonts?.ready) document.fonts.ready.then(() => { clearMeasureCache(); nodeEls.forEach(r => { r.key = null; }); refresh({ animate: false }); });
   checkShareHash();

@@ -661,6 +661,7 @@ function updateBreadcrumbs() {
 
 // Nach jedem Render
 function afterRender() {
+  updateExampleBar();
   updateStatus();
   updateToolbarState();
   updatePanel();
@@ -676,11 +677,13 @@ function setMode(m) {
   hideMenus();
   S.prefs.mode = m;
   savePrefs();
+  if (m === 'simple' && isExample(S.map) && !S.undo.length) closeExample(true);
   applyLayoutPrefs();
   setTimeout(() => applyView(), 60);
   toast(m === 'advanced' ? 'Erweitert: alle Funktionen sind eingeblendet' : 'Simpel: nur die wichtigsten Funktionen');
 }
 function applyLayoutPrefs() {
+  updateExampleBar();
   document.body.classList.toggle('simple', isSimple());
   $$('.mode-switch [data-mode]').forEach(b => { const on = (b.dataset.mode === 'advanced') !== isSimple(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   const app = $('#app');

@@ -197,7 +197,27 @@ function welcomeMap() {
   m.floats = [fl];
   const ver = m.root.children.find(c => c.text === 'Verknüpfen'), los = m.root.children.find(c => c.text === 'Loslegen');
   m.relations = [{ id: uid(), from: ver.id, to: los.id, label: 'Beziehung', c1: [170, -190], c2: [-190, -150], arrow: 'end' }];
+  m.example = true;
   return m;
+}
+function blankMap() { return newMap('Neue Mindmap', 'Zentrales Thema'); }
+const isExample = map => !!map && (map.example === true || map.title === 'Willkommen bei ' + APP);
+function updateExampleBar() {
+  const bar = $('#example-bar');
+  if (bar) bar.hidden = isSimple() || !isExample(S.map) || !!S.present;
+}
+// Beispiel schließen: Karte entfernen, letzte eigene Karte oder eine leere öffnen
+async function closeExample(silent = false) {
+  const ex = S.map;
+  if (!isExample(ex)) return;
+  if (!silent && S.undo.length && !(await confirmDialog('Beispiel schließen?', 'Deine Änderungen an der Beispiel-Mindmap gehen dabei verloren.', 'Schließen', true))) return;
+  if (S.editing) commitEdit();
+  scheduleSave.cancel();
+  Store.remove(ex.id);
+  const next = Store.index().filter(x => x.id !== ex.id && !isExample(x)).sort((a, b) => b.modified - a.modified)[0];
+  S.map = null;
+  const m = next && Store.load(next.id);
+  if (m) openMapObject(m); else { openMapObject(blankMap(), { fresh: true }); selectOnly(S.map.root.id, { reveal: false }); }
 }
 
 // ---------- Bibliothek ----------

@@ -33,6 +33,8 @@ Erzeugt `site/index.html`. Diese Datei auf einen beliebigen Webspace hochladen o
 
 Oben rechts wechselt man zwischen **Simpel** (Unterthema, Nebenthema, Icons, Aufgaben, Layout, Theme, Suche, Export als PNG/PDF/Markdown/Datei) und **Erweitert** (alle Funktionen: Beziehungen, Rahmen, Notizen, Links, Bilder, Prioritäten, Fokus, Gliederung, Format-Seitenleiste, Präsentation, Versionen, alle Export-Formate …). Die Wahl wird im Browser gespeichert; neu ist „Simpel“ eingestellt.
 
+Im Modus „Simpel“ startet man mit einer leeren Mindmap. Im Modus „Erweitert“ erscheint beim ersten Start eine Beispiel-Mindmap, die sich oben links mit × schließen lässt (über *Hilfe → Beispiel-Mindmap öffnen* kommt sie wieder).
+
 ## Windows-Programm bauen
 
 ```bash

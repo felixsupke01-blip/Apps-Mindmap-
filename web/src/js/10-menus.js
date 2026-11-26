@@ -241,7 +241,7 @@ const MENUS = {
   help: () => [
     { label: 'Kurzanleitung', icon: 'book', action: openGuide },
     { label: 'Tastenkürzel', icon: 'keyboard', kbd: '?', action: openShortcuts },
-    { label: 'Beispiel-Mindmap öffnen', icon: 'bulb', action: () => openMapObject(welcomeMap(), { fresh: true }) },
+    { adv: true, label: 'Beispiel-Mindmap öffnen', icon: 'bulb', action: () => openMapObject(welcomeMap(), { fresh: true }) },
     { sep: true },
     { label: 'Über ' + APP, icon: 'help', action: openAbout },
   ],
