@@ -187,9 +187,10 @@ const S = {
   clip: null, styleClip: null, mode: null, relFrom: null,
   undo: [], redo: [], savedState: '', filter: null,
   present: null, hover: null,
-  caps: { inArtifact: typeof window.claude === 'object' && !!window.claude && typeof window.claude.use === 'function', downloads: null, sample: null, db: null, user: null },
-  prefs: { dark: null, wheel: 'pan', minimap: true, anim: true, outline: false, panel: true, status: true, recentEmoji: [], recentColors: [], grid: true, presentReveal: true },
+  caps: { inArtifact: /*<claude*/(typeof window.claude === 'object' && !!window.claude && typeof window.claude.use === 'function') || /*claude>*/false, downloads: null, sample: null, db: null, user: null },
+  prefs: { mode: 'simple', dark: null, wheel: 'pan', minimap: true, anim: true, outline: false, panel: true, status: true, recentEmoji: [], recentColors: [], grid: true, presentReveal: true },
 };
+const isSimple = () => S.prefs.mode !== 'advanced';
 const IDX = new Map(); // id -> { node, parent, float }
 
 function theme(map = S.map) { return THEMES[map.settings.theme] || THEMES.klassisch; }

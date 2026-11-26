@@ -419,6 +419,17 @@ body.presenting #main, body.zen #main { grid-template-columns: 0 1fr 0 !importan
 body.presenting .node { cursor: default; }
 body.presenting .node .tgl, body.presenting .addbtn { display: none; }
 
+
+/* ---------- Modus Simpel / Erweitert ---------- */
+.mode-switch { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 2px; gap: 2px; flex-shrink: 0; }
+.mode-switch button { border: 0; background: none; padding: 5px 11px; border-radius: 7px; font-weight: 700; font-size: 12.5px; color: var(--muted); }
+.mode-switch button:hover { color: var(--ink); }
+.mode-switch button.on { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+body.simple .adv { display: none !important; }
+body.simple #outline, body.simple #panel, body.simple #minimap-wrap { display: none !important; }
+body.simple #main { grid-template-columns: 0 1fr 0 !important; }
+@media (max-width: 640px) { .mode-switch button { padding: 5px 7px; } }
+
 /* ---------- Druck ---------- */
 #print-area { display: none; }
 @media print {
@@ -476,14 +487,18 @@ body.presenting .node .tgl, body.presenting .addbtn { display: none; }
     <nav id="menubar" aria-label="Hauptmenü">
       <button type="button" class="menubtn" data-menu="file">Datei</button>
       <button type="button" class="menubtn" data-menu="edit">Bearbeiten</button>
-      <button type="button" class="menubtn" data-menu="insert">Einfügen</button>
-      <button type="button" class="menubtn" data-menu="format">Format</button>
+      <button type="button" class="menubtn adv" data-menu="insert">Einfügen</button>
+      <button type="button" class="menubtn adv" data-menu="format">Format</button>
       <button type="button" class="menubtn" data-menu="view">Ansicht</button>
-      <button type="button" class="menubtn" data-menu="ai">KI</button>
+      <!--<claude--><button type="button" class="menubtn adv" data-menu="ai">KI</button><!--claude>-->
       <button type="button" class="menubtn" data-menu="help">Hilfe</button>
     </nav>
     <button type="button" class="icon-btn mobile-menu" data-drop="menu" data-ic="menu" aria-label="Menü"></button>
     <div class="grow"></div>
+    <div class="mode-switch" role="group" aria-label="Funktionsumfang">
+      <button type="button" data-mode="simple" title="Nur die wichtigsten Funktionen">Simpel</button>
+      <button type="button" data-mode="advanced" title="Alle Funktionen">Erweitert</button>
+    </div>
     <div class="tb-group">
       <button type="button" class="icon-btn" id="btn-undo" data-cmd="undo" data-ic="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"></button>
       <button type="button" class="icon-btn" id="btn-redo" data-cmd="redo" data-ic="redo" title="Wiederholen (Strg+Y)" aria-label="Wiederholen"></button>
@@ -498,29 +513,29 @@ body.presenting .node .tgl, body.presenting .addbtn { display: none; }
   <div id="toolbar" role="toolbar" aria-label="Werkzeuge">
     <button type="button" class="tool" data-cmd="child" data-ic="child" title="Unterthema (Tab)"><span>Unterthema</span></button>
     <button type="button" class="tool" data-cmd="sibling" data-ic="sibling" title="Nebenthema (Enter)"><span>Nebenthema</span></button>
-    <button type="button" class="tool hide-md lbl-opt" data-cmd="float" data-ic="float" title="Freies Thema (Doppelklick auf Fläche)"><span>Frei</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" data-cmd="float" data-ic="float" title="Freies Thema (Doppelklick auf Fläche)"><span>Frei</span></button>
     <i class="tb-sep"></i>
-    <button type="button" class="tool hide-md lbl-opt" data-cmd="relation" data-ic="relation" title="Beziehung (Alt+R)" data-needsel><span>Beziehung</span></button>
-    <button type="button" class="tool hide-md lbl-opt" data-cmd="boundary" data-ic="boundary" title="Rahmen (Alt+B)" data-needsel><span>Rahmen</span></button>
-    <i class="tb-sep hide-md"></i>
-    <button type="button" class="tool lbl-opt" data-cmd="note" data-ic="note" title="Notiz (Alt+N)" data-needsel><span>Notiz</span></button>
-    <button type="button" class="tool hide-md lbl-opt" data-cmd="link" data-ic="link" title="Link (Alt+L)" data-needsel><span>Link</span></button>
-    <button type="button" class="tool hide-md lbl-opt" data-cmd="image" data-ic="image" title="Bild (Alt+I)"><span>Bild</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" data-cmd="relation" data-ic="relation" title="Beziehung (Alt+R)" data-needsel><span>Beziehung</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" data-cmd="boundary" data-ic="boundary" title="Rahmen (Alt+B)" data-needsel><span>Rahmen</span></button>
+    <i class="tb-sep adv hide-md"></i>
+    <button type="button" class="tool adv lbl-opt" data-cmd="note" data-ic="note" title="Notiz (Alt+N)" data-needsel><span>Notiz</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" data-cmd="link" data-ic="link" title="Link (Alt+L)" data-needsel><span>Link</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" data-cmd="image" data-ic="image" title="Bild (Alt+I)"><span>Bild</span></button>
     <button type="button" class="tool lbl-opt" data-cmd="emoji" data-ic="smile" title="Icons & Sticker (Alt+E)" data-needsel><span>Icons</span></button>
     <button type="button" class="tool lbl-opt" data-cmd="task" data-ic="task" title="Aufgabe (Alt+T)" data-needsel><span>Aufgabe</span></button>
-    <button type="button" class="tool lbl-opt" data-drop="priority" data-ic="flag" title="Priorität (Alt+1…6)" data-needsel><span>Priorität</span></button>
+    <button type="button" class="tool adv lbl-opt" data-drop="priority" data-ic="flag" title="Priorität (Alt+1…6)" data-needsel><span>Priorität</span></button>
     <i class="tb-sep"></i>
-    <button type="button" class="tool hide-md lbl-opt" id="btn-focus" data-cmd="focus" data-ic="focus" title="Fokus auf Zweig (Strg+Umschalt+F)"><span>Fokus</span></button>
-    <button type="button" class="tool show-md" data-drop="more" data-ic="menu" title="Mehr"><span>Mehr</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" id="btn-focus" data-cmd="focus" data-ic="focus" title="Fokus auf Zweig (Strg+Umschalt+F)"><span>Fokus</span></button>
+    <button type="button" class="tool adv show-md" data-drop="more" data-ic="menu" title="Mehr"><span>Mehr</span></button>
     <div class="grow"></div>
     <button type="button" class="tool drop" data-drop="layout" data-ic="layout" title="Layout"><span id="tb-layout-label">Layout</span></button>
     <button type="button" class="tool drop" data-drop="theme" data-ic="palette" title="Theme"><span id="tb-theme-label">Theme</span></button>
-    <button type="button" class="tool ai-only accent" data-cmd="ai" data-ic="sparkles" title="KI-Assistent (Alt+G)" hidden><span>KI</span></button>
+    <!--<claude--><button type="button" class="tool ai-only accent" data-cmd="ai" data-ic="sparkles" title="KI-Assistent (Alt+G)" hidden><span>KI</span></button><!--claude>-->
     <i class="tb-sep"></i>
     <button type="button" class="icon-btn" data-cmd="search" data-ic="search" title="Suchen (Strg+F)" aria-label="Suchen"></button>
-    <button type="button" class="icon-btn" id="btn-outline" data-cmd="outline" data-ic="outline" title="Gliederung" aria-label="Gliederung"></button>
-    <button type="button" class="icon-btn" id="btn-panel" data-cmd="panel" data-ic="panel" title="Format-Seitenleiste" aria-label="Format-Seitenleiste"></button>
-    <button type="button" class="icon-btn" data-cmd="present" data-ic="play" title="Präsentation (F5)" aria-label="Präsentation"></button>
+    <button type="button" class="icon-btn adv" id="btn-outline" data-cmd="outline" data-ic="outline" title="Gliederung" aria-label="Gliederung"></button>
+    <button type="button" class="icon-btn adv" id="btn-panel" data-cmd="panel" data-ic="panel" title="Format-Seitenleiste" aria-label="Format-Seitenleiste"></button>
+    <button type="button" class="icon-btn adv" data-cmd="present" data-ic="play" title="Präsentation (F5)" aria-label="Präsentation"></button>
     <button type="button" class="icon-btn hide-sm" data-cmd="fullscreen" data-ic="maximize" title="Vollbild" aria-label="Vollbild"></button>
   </div>
 
@@ -1029,9 +1044,10 @@ const S = {
   clip: null, styleClip: null, mode: null, relFrom: null,
   undo: [], redo: [], savedState: '', filter: null,
   present: null, hover: null,
-  caps: { inArtifact: typeof window.claude === 'object' && !!window.claude && typeof window.claude.use === 'function', downloads: null, sample: null, db: null, user: null },
-  prefs: { dark: null, wheel: 'pan', minimap: true, anim: true, outline: false, panel: true, status: true, recentEmoji: [], recentColors: [], grid: true, presentReveal: true },
+  caps: { inArtifact: /*<claude*/(typeof window.claude === 'object' && !!window.claude && typeof window.claude.use === 'function') || /*claude>*/false, downloads: null, sample: null, db: null, user: null },
+  prefs: { mode: 'simple', dark: null, wheel: 'pan', minimap: true, anim: true, outline: false, panel: true, status: true, recentEmoji: [], recentColors: [], grid: true, presentReveal: true },
 };
+const isSimple = () => S.prefs.mode !== 'advanced';
 const IDX = new Map(); // id -> { node, parent, float }
 
 function theme(map = S.map) { return THEMES[map.settings.theme] || THEMES.klassisch; }
@@ -3446,7 +3462,10 @@ function hideMenus() { menuStack.forEach(m => m.remove()); menuStack = []; $$('.
 function showMenu(items, x, y, opt = {}) {
   if (!opt.sub) hideMenus();
   const m = h('div', { class: 'menu', role: 'menu' });
-  items.filter(Boolean).forEach(it => {
+  // Im Modus „Simpel“ erweiterte Einträge ausblenden, doppelte Trennlinien entfernen
+  const vis = items.filter(Boolean).filter(it => !it.hidden && !(isSimple() && it.adv) && !(!isSimple() && it.simple));
+  items = vis.filter((it, i) => !it.sep || (i > 0 && i < vis.length - 1 && !vis[i - 1].sep));
+  items.forEach(it => {
     if (it.sep) { m.appendChild(h('div', { class: 'menu-sep' })); return; }
     if (it.head) { m.appendChild(h('div', { class: 'menu-head' }, it.head)); return; }
     if (it.hidden) return;
@@ -3592,6 +3611,7 @@ const toggle = (id, label, on, onChange) => {
 // ---------- Seitenleiste rechts ----------
 let panelTab = 'style', panelKey = '';
 function openPanelTab(tab) {
+  if (isSimple()) { toast('Diese Einstellungen gibt es im Modus „Erweitert“ (oben rechts umschalten).'); return; }
   panelTab = tab;
   if (!S.prefs.panel) { S.prefs.panel = true; savePrefs(); applyLayoutPrefs(); }
   updatePanel(true);
@@ -4035,7 +4055,17 @@ function afterRender() {
   document.title = `${S.map.title} – ${APP}`;
 }
 
+function setMode(m) {
+  hideMenus();
+  S.prefs.mode = m;
+  savePrefs();
+  applyLayoutPrefs();
+  setTimeout(() => applyView(), 60);
+  toast(m === 'advanced' ? 'Erweitert: alle Funktionen sind eingeblendet' : 'Simpel: nur die wichtigsten Funktionen');
+}
 function applyLayoutPrefs() {
+  document.body.classList.toggle('simple', isSimple());
+  $$('.mode-switch [data-mode]').forEach(b => { const on = (b.dataset.mode === 'advanced') !== isSimple(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   const app = $('#app');
   app.classList.toggle('with-outline', !!S.prefs.outline);
   app.classList.toggle('with-panel', !!S.prefs.panel);
@@ -4303,6 +4333,7 @@ function openExport() {
   const textFmt = { md: toMarkdown, txt: () => toIndentedText(S.map.root, 0, { notes: true }), opml: toOPML, mm: toFreeMind, mmd: toMermaid, csv: toCSV, json: toJSON, svg: () => buildExportSVG(opt).svg };
   const grid = h('div', { class: 'export-grid' });
   cards.forEach(([k, t, d, ic]) => {
+    if (isSimple() && !['png', 'pdf', 'json', 'md'].includes(k)) return;
     const card = h('div', { class: 'exp-card' },
       h('div', { class: 'exp-ic', html: icon(ic, 22) }),
       h('div', { class: 'exp-t' }, h('b', {}, t), h('span', {}, d)),
@@ -5105,6 +5136,7 @@ function applyIdeaSet(key, parentId = S.primary) {
   toast(`${set.name}: ${set.items.length} Themen hinzugefügt`);
 }
 
+/*<claude*/
 // ---------- KI-Assistent ----------
 const AI = { ctl: null };
 function aiAvailable() { return !!S.caps.sample; }
@@ -5238,11 +5270,21 @@ function openAI() {
 }
 function updateAIVisibility() { $$('.ai-only').forEach(el => { el.hidden = !aiAvailable(); }); }
 
+/*claude>*/
+/*<site
+// Website-Version: kein KI-Assistent
+function aiAvailable() { return false; }
+function openAI() { }
+function aiIdeas() { }
+function aiImprove() { }
+function aiSummarize() { }
+function updateAIVisibility() { $$('.ai-only').forEach(el => { el.hidden = true; }); }
+site>*/
 // ---------- Hilfe ----------
 const SHORTCUTS = [
   ['Themen', [['Tab', 'Unterthema einfügen'], ['Enter', 'Nebenthema einfügen'], ['Umschalt+Enter', 'Nebenthema davor'], ['Mod+Enter', 'Übergeordnetes Thema'], ['F2 / Leertaste / Tippen', 'Bearbeiten'], ['Umschalt+Enter (beim Tippen)', 'Zeilenumbruch'], ['Entf', 'Löschen'], ['Umschalt+Entf', 'Nur Thema löschen, Kinder behalten'], ['Mod+D', 'Duplizieren'], ['Doppelklick auf Fläche', 'Freies Thema']]],
   ['Navigation', [['Pfeiltasten', 'Zwischen Themen wechseln'], ['Umschalt+Pfeile', 'Auswahl erweitern'], ['Alt+↑ / Alt+↓', 'Thema verschieben'], ['Alt+← / Alt+→', 'Ebene höher / tiefer'], ['Mod+/', 'Ein-/Ausklappen'], ['Pos1', 'Zum Zentrum'], ['Mod+Umschalt+F', 'Fokus auf Zweig'], ['Esc', 'Auswahl aufheben / Modus beenden']]],
-  ['Inhalte', [['Alt+N', 'Notiz'], ['Alt+L / Mod+K', 'Link'], ['Alt+I', 'Bild'], ['Alt+E', 'Icons & Sticker'], ['Alt+T', 'Aufgabe umschalten'], ['Alt+1 … 6', 'Priorität (Alt+0 entfernt)'], ['Alt+P', 'Fortschritt +25 %'], ['Alt+R', 'Beziehung zeichnen'], ['Alt+B', 'Rahmen'], ['Alt+G', 'KI-Assistent']]],
+  ['Inhalte', [['Alt+N', 'Notiz'], ['Alt+L / Mod+K', 'Link'], ['Alt+I', 'Bild'], ['Alt+E', 'Icons & Sticker'], ['Alt+T', 'Aufgabe umschalten'], ['Alt+1 … 6', 'Priorität (Alt+0 entfernt)'], ['Alt+P', 'Fortschritt +25 %'], ['Alt+R', 'Beziehung zeichnen'], ['Alt+B', 'Rahmen']/*<claude*/, ['Alt+G', 'KI-Assistent']/*claude>*/]],
   ['Bearbeiten', [['Mod+Z', 'Rückgängig'], ['Mod+Y / Mod+Umschalt+Z', 'Wiederholen'], ['Mod+C / X / V', 'Kopieren, Ausschneiden, Einfügen'], ['Mod+A', 'Alles auswählen'], ['Mod+F', 'Suchen'], ['Mod+H', 'Ersetzen'], ['Mod+B / I / U', 'Fett, Kursiv, Unterstrichen']]],
   ['Ansicht & Datei', [['Mod+0', 'Alles einpassen'], ['Mod+1', 'Zoom 100 %'], ['Mod+Plus / Minus', 'Zoomen'], ['Mod+Mausrad', 'Zoomen'], ['Mausrad', 'Verschieben'], ['Umschalt+Ziehen', 'Mehrfachauswahl'], ['F5', 'Präsentation'], ['Mod+S', 'Version speichern'], ['Mod+O', 'Bibliothek'], ['Mod+E', 'Exportieren'], ['?', 'Diese Hilfe']]],
   ['Ziehen & Ablegen', [['Thema auf Thema', 'Als Unterthema einhängen'], ['Oberer/unterer Rand', 'Davor/danach einsortieren'], ['Alt+Ziehen', 'Frei verschieben'], ['Umschalt+Ziehen', 'Als freies Thema lösen'], ['Datei auf Fläche', 'Bild oder Mindmap importieren']]],
@@ -5271,7 +5313,7 @@ function openAbout() {
     openDialog({ title: 'Über ' + APP, icon: 'bulb', body: h('div', {}, h('p', {}, `${APP} ${DESK.version} – Mindmaps erstellen auf deinem PC: 9 Layouts, 14 Themes, Notizen, Aufgaben, Beziehungen, Rahmen, Präsentation, Gliederung, Versionen und viele Export-Formate.`), h('p', { class: 'muted small' }, 'Deine Mindmaps liegen in: ' + DESK.dataDir)), actions: [{ label: 'Datenordner öffnen', action: () => { DESK.openDataFolder(); } }, { label: 'OK', primary: true }] });
     return;
   }
-  openDialog({ title: 'Über ' + APP, icon: 'bulb', body: h('div', {}, h('p', {}, `${APP} ist ein Mindmap-Werkzeug im Browser: 9 Layouts, 14 Themes, Notizen, Aufgaben, Beziehungen, Rahmen, Präsentation, Gliederung, Versionen und zahlreiche Import- und Exportformate.`), h('p', { class: 'muted small' }, (S.caps.inArtifact ? 'Läuft auf claude.ai' : 'Läuft lokal im Browser') + ' · Daten: ' + (Cloud.ready ? 'Cloud-Speicher deines Kontos' : LS.ok ? 'Browser-Speicher' : 'nur im Arbeitsspeicher'))), actions: [{ label: 'OK', primary: true }] });
+  openDialog({ title: 'Über ' + APP, icon: 'bulb', body: h('div', {}, h('p', {}, `${APP} ist ein Mindmap-Werkzeug im Browser: 9 Layouts, 14 Themes, Notizen, Aufgaben, Beziehungen, Rahmen, Präsentation, Gliederung, Versionen und zahlreiche Import- und Exportformate.`), h('p', { class: 'muted small' }, (/*<claude*/S.caps.inArtifact ? 'Läuft auf claude.ai' : /*claude>*/'Läuft lokal im Browser') + ' · Daten: ' + (Cloud.ready ? 'Cloud-Speicher deines Kontos' : LS.ok ? 'Browser-Speicher' : 'nur im Arbeitsspeicher'))), actions: [{ label: 'OK', primary: true }] });
 }
 
 // ---- 10-menus.js ----
@@ -5304,9 +5346,11 @@ function nodeMenuItems(id) {
     { label: 'Bearbeiten', icon: 'edit', kbd: 'F2', action: () => startEdit(id), hidden: multi },
     { label: 'Unterthema', icon: 'child', kbd: 'Tab', action: () => addChild(id) },
     { label: 'Nebenthema', icon: 'sibling', kbd: 'Enter', action: () => addSibling(), hidden: multi },
-    { label: 'Übergeordnetes Thema', icon: 'parent', kbd: 'Mod+Enter', action: addParent, disabled: root, hidden: multi },
+    { simple: true, label: 'Icons & Sticker…', icon: 'smile', kbd: 'Alt+E', action: openEmojiPicker },
+    { simple: true, label: n.task ? 'Aufgabe entfernen' : 'Als Aufgabe', icon: 'task', kbd: 'Alt+T', action: toggleTask },
+    { adv: true, label: 'Übergeordnetes Thema', icon: 'parent', kbd: 'Mod+Enter', action: addParent, disabled: root, hidden: multi },
     { sep: true },
-    { label: 'Hinzufügen', icon: 'fileplus', sub: () => [
+    { adv: true, label: 'Hinzufügen', icon: 'fileplus', sub: () => [
       { label: 'Notiz', icon: 'note', kbd: 'Alt+N', action: () => { openPanelTab('content'); setTimeout(() => $('#f-note')?.focus(), 60); } },
       { label: 'Link', icon: 'link', kbd: 'Alt+L', action: () => { openPanelTab('content'); setTimeout(() => $('#f-link')?.focus(), 60); } },
       { label: 'Bild…', icon: 'image', kbd: 'Alt+I', action: insertImage },
@@ -5317,33 +5361,33 @@ function nodeMenuItems(id) {
       { label: 'Beziehung zeichnen', icon: 'relation', kbd: 'Alt+R', action: startRelationMode },
       { label: n.boundary ? 'Rahmen entfernen' : 'Rahmen', icon: 'boundary', kbd: 'Alt+B', action: () => toggleBoundary() },
     ] },
-    { label: 'Priorität', icon: 'flag', sub: prioItems },
-    { label: 'Fortschritt', icon: 'stats', sub: progItems },
+    { adv: true, label: 'Priorität', icon: 'flag', sub: prioItems },
+    { adv: true, label: 'Fortschritt', icon: 'stats', sub: progItems },
     { label: 'Astfarbe', icon: 'palette', sub: () => colorItems(c => setStyle('branch', c), n.style?.branch) },
-    { label: 'Form', icon: 'layout', sub: () => [...Object.entries(SHAPES).map(([k, v]) => ({ label: v, checked: n.style?.shape === k, action: () => setStyle('shape', k) })), { sep: true }, { label: 'Standard (Theme)', action: () => setStyle('shape', null) }] },
-    { label: 'Unterthemen anordnen', icon: 'branch', sub: () => Object.entries(SUBLAYOUTS).map(([k, v]) => ({ label: v, checked: (n.layout || '') === k, action: () => setProp('layout', k || undefined) })) },
+    { adv: true, label: 'Form', icon: 'layout', sub: () => [...Object.entries(SHAPES).map(([k, v]) => ({ label: v, checked: n.style?.shape === k, action: () => setStyle('shape', k) })), { sep: true }, { label: 'Standard (Theme)', action: () => setStyle('shape', null) }] },
+    { adv: true, label: 'Unterthemen anordnen', icon: 'branch', sub: () => Object.entries(SUBLAYOUTS).map(([k, v]) => ({ label: v, checked: (n.layout || '') === k, action: () => setProp('layout', k || undefined) })) },
     { sep: true },
     n.children.length && !root ? { label: n.collapsed ? 'Ausklappen' : 'Einklappen', icon: n.collapsed ? 'expand' : 'collapse', kbd: 'Mod+/', action: () => toggleCollapse(id) } : null,
-    n.children.length ? { label: 'Alles darunter ausklappen', icon: 'expand', action: () => setCollapseAll(false, null, id) } : null,
-    n.children.length ? { label: 'Alles darunter einklappen', icon: 'collapse', action: () => change(() => walkTree(n, (x, d) => { if (d > 0 && x.children.length) x.collapsed = true; })) } : null,
-    { label: S.focusId === id ? 'Fokus beenden' : 'Fokus auf diesen Zweig', icon: 'focus', kbd: 'Mod+Shift+F', action: () => setFocus(S.focusId === id ? null : id) },
-    n.children.length > 1 ? { label: 'Unterthemen sortieren', icon: 'sort', sub: () => sortItems(id) } : null,
-    { label: 'Ideen-Helfer', icon: 'bulb', sub: () => ideaItems(id) },
+    n.children.length ? { adv: true, label: 'Alles darunter ausklappen', icon: 'expand', action: () => setCollapseAll(false, null, id) } : null,
+    n.children.length ? { adv: true, label: 'Alles darunter einklappen', icon: 'collapse', action: () => change(() => walkTree(n, (x, d) => { if (d > 0 && x.children.length) x.collapsed = true; })) } : null,
+    { adv: true, label: S.focusId === id ? 'Fokus beenden' : 'Fokus auf diesen Zweig', icon: 'focus', kbd: 'Mod+Shift+F', action: () => setFocus(S.focusId === id ? null : id) },
+    n.children.length > 1 ? { adv: true, label: 'Unterthemen sortieren', icon: 'sort', sub: () => sortItems(id) } : null,
+    { adv: true, label: 'Ideen-Helfer', icon: 'bulb', sub: () => ideaItems(id) },
     { sep: true },
     { label: 'Ausschneiden', icon: 'x', kbd: 'Mod+X', action: () => doCopy(true), disabled: root },
     { label: 'Kopieren', icon: 'copy', kbd: 'Mod+C', action: () => doCopy(false) },
     { label: 'Einfügen', icon: 'fileplus', kbd: 'Mod+V', action: doPaste, disabled: !S.clip },
-    { label: 'Duplizieren', icon: 'copy', kbd: 'Mod+D', action: duplicate, disabled: root },
-    !root && !float ? { label: 'Als freies Thema lösen', icon: 'float', action: () => detachToFloat(id) } : null,
-    { label: 'Stil', icon: 'brush', sub: () => [{ label: 'Stil kopieren', action: copyStyle }, { label: 'Stil einfügen', action: pasteStyle, disabled: !S.styleClip }, { label: 'Stil zurücksetzen', action: resetStyle }] },
+    { adv: true, label: 'Duplizieren', icon: 'copy', kbd: 'Mod+D', action: duplicate, disabled: root },
+    !root && !float ? { adv: true, label: 'Als freies Thema lösen', icon: 'float', action: () => detachToFloat(id) } : null,
+    { adv: true, label: 'Stil', icon: 'brush', sub: () => [{ adv: true, label: 'Stil kopieren', action: copyStyle }, { adv: true, label: 'Stil einfügen', action: pasteStyle, disabled: !S.styleClip }, { adv: true, label: 'Stil zurücksetzen', action: resetStyle }] },
     { sep: true },
     { label: 'Löschen', icon: 'trash', kbd: 'Entf', danger: true, action: () => deleteSelection(), disabled: root },
-    n.children.length && !root ? { label: 'Nur Thema löschen (Kinder behalten)', icon: 'trash', kbd: 'Shift+Entf', danger: true, action: () => deleteSelection(true) } : null,
+    n.children.length && !root ? { adv: true, label: 'Nur Thema löschen (Kinder behalten)', icon: 'trash', kbd: 'Shift+Entf', danger: true, action: () => deleteSelection(true) } : null,
   ];
 }
 function canvasMenuItems(w) {
   return [
-    { label: 'Freies Thema hier', icon: 'float', action: () => addFloat(w[0], w[1]) },
+    { adv: true, label: 'Freies Thema hier', icon: 'float', action: () => addFloat(w[0], w[1]) },
     { label: 'Einfügen', icon: 'fileplus', kbd: 'Mod+V', action: doPaste, disabled: !S.clip },
     { sep: true },
     { label: 'Alles einpassen', icon: 'fit', kbd: 'Mod+0', action: () => fitView() },
@@ -5352,11 +5396,11 @@ function canvasMenuItems(w) {
     { sep: true },
     { label: 'Alle ausklappen', icon: 'expand', action: () => setCollapseAll(false) },
     { label: 'Alle einklappen', icon: 'collapse', action: () => setCollapseAll(true, 1) },
-    { label: 'Ebenen anzeigen', icon: 'outline', sub: levelItems },
+    { adv: true, label: 'Ebenen anzeigen', icon: 'outline', sub: levelItems },
     { sep: true },
     { label: 'Layout', icon: 'layout', sub: layoutItems },
     { label: 'Theme', icon: 'palette', sub: themeItems },
-    { label: 'Hintergrundmuster', icon: 'template', sub: patternItems },
+    { adv: true, label: 'Hintergrundmuster', icon: 'template', sub: patternItems },
     { sep: true },
     { label: 'Alles auswählen', icon: 'check', kbd: 'Mod+A', action: selectAll },
     { label: 'Exportieren…', icon: 'download', kbd: 'Mod+E', action: openExport },
@@ -5368,7 +5412,7 @@ function relationMenuItems(rid) {
     { label: 'Beschriftung bearbeiten', icon: 'edit', action: () => editRelationLabel(rid) },
     { label: 'Pfeile', icon: 'arrowRight', sub: () => Object.entries({ none: 'Keine', end: 'Am Ende', start: 'Am Anfang', both: 'Beide Seiten' }).map(([k, v]) => ({ label: v, checked: (r.arrow || 'end') === k, action: () => change(() => { r.arrow = k; }) })) },
     { label: 'Farbe', icon: 'palette', sub: () => colorItems(c => change(() => { if (c) r.color = c; else delete r.color; }), r.color) },
-    { label: 'Format-Seitenleiste', icon: 'panel', action: () => openPanelTab('style') },
+    { adv: true, label: 'Format-Seitenleiste', icon: 'panel', action: () => openPanelTab('style') },
     { sep: true },
     { label: 'Löschen', icon: 'trash', danger: true, kbd: 'Entf', action: () => deleteSelection() },
   ];
@@ -5392,12 +5436,12 @@ const MENUS = {
     { label: 'Exportieren…', icon: 'download', kbd: 'Mod+E', action: openExport },
     { label: 'Teilen…', icon: 'share', action: openShare },
     { sep: true },
-    { label: 'Version speichern', icon: 'history', kbd: 'Mod+S', action: () => { saveNow(); takeSnapshot('Manuell gespeichert'); toast('Version gespeichert'); } },
-    { label: 'Versionsverlauf…', icon: 'history', action: openVersions },
-    { label: 'Mindmap duplizieren', icon: 'copy', action: () => { const m = clone(S.map); m.id = uid(); m.title += ' (Kopie)'; m.created = m.modified = Date.now(); openMapObject(m, { fresh: true }); toast('Kopie geöffnet'); } },
+    { adv: true, label: 'Version speichern', icon: 'history', kbd: 'Mod+S', action: () => { saveNow(); takeSnapshot('Manuell gespeichert'); toast('Version gespeichert'); } },
+    { adv: true, label: 'Versionsverlauf…', icon: 'history', action: openVersions },
+    { adv: true, label: 'Mindmap duplizieren', icon: 'copy', action: () => { const m = clone(S.map); m.id = uid(); m.title += ' (Kopie)'; m.created = m.modified = Date.now(); openMapObject(m, { fresh: true }); toast('Kopie geöffnet'); } },
     { label: 'Umbenennen…', icon: 'edit', action: async () => { const v = await promptDialog('Mindmap umbenennen', 'Titel', S.map.title); if (v && v.trim()) change(() => { S.map.title = v.trim(); }); } },
     { sep: true },
-    { label: 'Statistik…', icon: 'stats', action: openStats },
+    { adv: true, label: 'Statistik…', icon: 'stats', action: openStats },
     DESK ? { label: 'Datenordner öffnen', icon: 'folder', action: () => DESK.openDataFolder() } : null,
     !S.caps.inArtifact ? { label: 'Drucken…', icon: 'print', action: printMap } : null,
     { label: 'Mindmap löschen…', icon: 'trash', danger: true, action: async () => {
@@ -5415,31 +5459,31 @@ const MENUS = {
     { label: 'Ausschneiden', icon: 'x', kbd: 'Mod+X', action: () => doCopy(true), disabled: !S.sel.size },
     { label: 'Kopieren', icon: 'copy', kbd: 'Mod+C', action: () => doCopy(false), disabled: !S.sel.size },
     { label: 'Einfügen', icon: 'fileplus', kbd: 'Mod+V', action: doPaste },
-    { label: 'Duplizieren', icon: 'copy', kbd: 'Mod+D', action: duplicate, disabled: !S.sel.size },
+    { adv: true, label: 'Duplizieren', icon: 'copy', kbd: 'Mod+D', action: duplicate, disabled: !S.sel.size },
     { label: 'Löschen', icon: 'trash', kbd: 'Entf', action: () => deleteSelection(), disabled: !S.sel.size && !S.selRel && !S.selBnd },
     { sep: true },
     { label: 'Alles auswählen', icon: 'check', kbd: 'Mod+A', action: selectAll },
-    { label: 'Geschwister auswählen', icon: 'sibling', action: () => { const s = S.primary && siblingsOf(S.primary); if (s) { S.sel = new Set(s.map(n => n.id)); onSelectionChanged({ reveal: false }); } }, disabled: !S.primary },
-    { label: 'Ganzen Zweig auswählen', icon: 'branch', action: () => { const n = getNode(S.primary); if (n) { walkTree(n, x => { if (S.L.items.has(x.id)) S.sel.add(x.id); }); onSelectionChanged({ reveal: false }); } }, disabled: !S.primary },
+    { adv: true, label: 'Geschwister auswählen', icon: 'sibling', action: () => { const s = S.primary && siblingsOf(S.primary); if (s) { S.sel = new Set(s.map(n => n.id)); onSelectionChanged({ reveal: false }); } }, disabled: !S.primary },
+    { adv: true, label: 'Ganzen Zweig auswählen', icon: 'branch', action: () => { const n = getNode(S.primary); if (n) { walkTree(n, x => { if (S.L.items.has(x.id)) S.sel.add(x.id); }); onSelectionChanged({ reveal: false }); } }, disabled: !S.primary },
     { sep: true },
     { label: 'Suchen', icon: 'search', kbd: 'Mod+F', action: () => openSearch() },
-    { label: 'Ersetzen', icon: 'search', kbd: 'Mod+H', action: () => openSearch(true) },
+    { adv: true, label: 'Ersetzen', icon: 'search', kbd: 'Mod+H', action: () => openSearch(true) },
     { sep: true },
-    { label: 'Eine Ebene höher', icon: 'arrowLeft', kbd: 'Alt+←', action: outdent, disabled: !S.primary },
-    { label: 'Eine Ebene tiefer', icon: 'arrowRight', kbd: 'Alt+→', action: indent, disabled: !S.primary },
-    { label: 'Nach oben', icon: 'expand', kbd: 'Alt+↑', action: () => moveSibling(-1), disabled: !S.primary },
-    { label: 'Nach unten', icon: 'collapse', kbd: 'Alt+↓', action: () => moveSibling(1), disabled: !S.primary },
-    { label: 'Unterthemen sortieren', icon: 'sort', sub: () => sortItems(S.primary || S.map.root.id) },
+    { adv: true, label: 'Eine Ebene höher', icon: 'arrowLeft', kbd: 'Alt+←', action: outdent, disabled: !S.primary },
+    { adv: true, label: 'Eine Ebene tiefer', icon: 'arrowRight', kbd: 'Alt+→', action: indent, disabled: !S.primary },
+    { adv: true, label: 'Nach oben', icon: 'expand', kbd: 'Alt+↑', action: () => moveSibling(-1), disabled: !S.primary },
+    { adv: true, label: 'Nach unten', icon: 'collapse', kbd: 'Alt+↓', action: () => moveSibling(1), disabled: !S.primary },
+    { adv: true, label: 'Unterthemen sortieren', icon: 'sort', sub: () => sortItems(S.primary || S.map.root.id) },
     { sep: true },
-    { label: 'Stil kopieren', icon: 'copy', action: copyStyle, disabled: !S.primary },
-    { label: 'Stil einfügen', icon: 'brush', action: pasteStyle, disabled: !S.styleClip || !S.sel.size },
-    { label: 'Stil zurücksetzen', icon: 'reset', action: resetStyle, disabled: !S.sel.size },
+    { adv: true, label: 'Stil kopieren', icon: 'copy', action: copyStyle, disabled: !S.primary },
+    { adv: true, label: 'Stil einfügen', icon: 'brush', action: pasteStyle, disabled: !S.styleClip || !S.sel.size },
+    { adv: true, label: 'Stil zurücksetzen', icon: 'reset', action: resetStyle, disabled: !S.sel.size },
   ],
   insert: () => [
     { label: 'Unterthema', icon: 'child', kbd: 'Tab', action: () => addChild() },
     { label: 'Nebenthema', icon: 'sibling', kbd: 'Enter', action: () => addSibling() },
     { label: 'Nebenthema davor', icon: 'sibling', kbd: 'Shift+Enter', action: () => addSibling(true), disabled: !S.primary },
-    { label: 'Übergeordnetes Thema', icon: 'parent', kbd: 'Mod+Enter', action: addParent, disabled: !S.primary },
+    { adv: true, label: 'Übergeordnetes Thema', icon: 'parent', kbd: 'Mod+Enter', action: addParent, disabled: !S.primary },
     { label: 'Freies Thema', icon: 'float', action: addFloatAtCenter },
     { sep: true },
     { label: 'Beziehung', icon: 'relation', kbd: 'Alt+R', action: startRelationMode, disabled: !S.primary },
@@ -5450,10 +5494,10 @@ const MENUS = {
     { label: 'Bild…', icon: 'image', kbd: 'Alt+I', action: insertImage },
     { label: 'Icons & Sticker…', icon: 'smile', kbd: 'Alt+E', action: openEmojiPicker, disabled: !S.sel.size },
     { label: 'Aufgabe', icon: 'task', kbd: 'Alt+T', action: toggleTask, disabled: !S.sel.size },
-    { label: 'Priorität', icon: 'flag', sub: prioItems, disabled: !S.sel.size },
-    { label: 'Fortschritt', icon: 'stats', sub: progItems, disabled: !S.sel.size },
+    { adv: true, label: 'Priorität', icon: 'flag', sub: prioItems, disabled: !S.sel.size },
+    { adv: true, label: 'Fortschritt', icon: 'stats', sub: progItems, disabled: !S.sel.size },
     { sep: true },
-    { label: 'Ideen-Helfer', icon: 'bulb', sub: () => ideaItems(S.primary || S.map.root.id) },
+    { adv: true, label: 'Ideen-Helfer', icon: 'bulb', sub: () => ideaItems(S.primary || S.map.root.id) },
     { label: 'Text als Themen einfügen…', icon: 'outline', action: async () => { const v = await promptDialog('Text als Themen einfügen', 'Eine Zeile pro Thema, Einrückung (Tab/Leerzeichen) = Unterthema', '', { multiline: true, ok: 'Einfügen' }); if (v && v.trim()) pasteText(v); } },
   ],
   format: () => [
@@ -5461,7 +5505,7 @@ const MENUS = {
     { label: 'Theme', icon: 'palette', sub: themeItems },
     { label: 'Linienform', icon: 'branch', sub: lineItems },
     { label: 'Farbpalette', icon: 'palette', sub: paletteItems },
-    { label: 'Hintergrundmuster', icon: 'template', sub: patternItems },
+    { adv: true, label: 'Hintergrundmuster', icon: 'template', sub: patternItems },
     { label: 'Schriftart', icon: 'type', sub: () => Object.entries(FONTS).map(([k, v]) => ({ label: v.name, checked: setting('font') === k, action: () => setMapSetting('font', k) })) },
     { label: 'Nummerierung', icon: 'outline', sub: () => Object.entries({ none: 'Aus', '1.1': '1, 1.1, 1.1.1', 'A.1': 'A, A.1, A.1.1', 'I.A.1': 'I, I.A, I.A.1' }).map(([k, v]) => ({ label: v, checked: (S.map.settings.numbering || 'none') === k, action: () => setMapSetting('numbering', k) })) },
     { sep: true },
@@ -5481,27 +5525,27 @@ const MENUS = {
     { label: 'Verkleinern', icon: 'zout', kbd: 'Mod+-', action: () => zoomBy(0.8) },
     { label: 'Zoom 100 %', icon: 'zin', kbd: 'Mod+1', action: () => zoomTo(1) },
     { label: 'Alles einpassen', icon: 'fit', kbd: 'Mod+0', action: () => fitView() },
-    { label: 'Auswahl zentrieren', icon: 'focus', action: () => S.primary && centerOn(S.primary), disabled: !S.primary },
+    { adv: true, label: 'Auswahl zentrieren', icon: 'focus', action: () => S.primary && centerOn(S.primary), disabled: !S.primary },
     { sep: true },
     { label: 'Alle ausklappen', icon: 'expand', action: () => setCollapseAll(false) },
     { label: 'Alle einklappen', icon: 'collapse', action: () => setCollapseAll(true, 1) },
-    { label: 'Ebenen anzeigen', icon: 'outline', sub: levelItems },
-    { label: S.focusId ? 'Fokus beenden' : 'Fokus auf Zweig', icon: 'focus', kbd: 'Mod+Shift+F', action: toggleFocusMode },
+    { adv: true, label: 'Ebenen anzeigen', icon: 'outline', sub: levelItems },
+    { adv: true, label: S.focusId ? 'Fokus beenden' : 'Fokus auf Zweig', icon: 'focus', kbd: 'Mod+Shift+F', action: toggleFocusMode },
     { sep: true },
-    { label: 'Gliederung', checked: S.prefs.outline, action: () => togglePref('outline') },
-    { label: 'Format-Seitenleiste', checked: S.prefs.panel, action: () => togglePref('panel') },
-    { label: 'Minikarte', checked: S.prefs.minimap, action: () => { togglePref('minimap'); } },
-    { label: 'Statusleiste', checked: S.prefs.status !== false, action: () => { S.prefs.status = S.prefs.status === false; savePrefs(); applyLayoutPrefs(); } },
-    { label: 'Hintergrundmuster', checked: S.prefs.grid !== false, action: () => { S.prefs.grid = S.prefs.grid === false; savePrefs(); applyView(); } },
+    { adv: true, label: 'Gliederung', checked: S.prefs.outline, action: () => togglePref('outline') },
+    { adv: true, label: 'Format-Seitenleiste', checked: S.prefs.panel, action: () => togglePref('panel') },
+    { adv: true, label: 'Minikarte', checked: S.prefs.minimap, action: () => { togglePref('minimap'); } },
+    { adv: true, label: 'Statusleiste', checked: S.prefs.status !== false, action: () => { S.prefs.status = S.prefs.status === false; savePrefs(); applyLayoutPrefs(); } },
+    { adv: true, label: 'Hintergrundmuster', checked: S.prefs.grid !== false, action: () => { S.prefs.grid = S.prefs.grid === false; savePrefs(); applyView(); } },
     { sep: true },
-    { label: 'Präsentation', icon: 'play', kbd: 'F5', action: startPresentation },
-    { label: 'Präsentation: Schritt für Schritt aufdecken', checked: S.prefs.presentReveal, action: () => { S.prefs.presentReveal = !S.prefs.presentReveal; savePrefs(); } },
-    { label: 'Zen-Modus (nur Karte)', icon: 'zen', action: toggleZen },
+    { adv: true, label: 'Präsentation', icon: 'play', kbd: 'F5', action: startPresentation },
+    { adv: true, label: 'Präsentation: Schritt für Schritt aufdecken', checked: S.prefs.presentReveal, action: () => { S.prefs.presentReveal = !S.prefs.presentReveal; savePrefs(); } },
+    { adv: true, label: 'Zen-Modus (nur Karte)', icon: 'zen', action: toggleZen },
     { label: 'Vollbild', icon: 'maximize', action: toggleFullscreen },
     { sep: true },
     { label: 'Dunkles Design', checked: document.documentElement.dataset.theme === 'dark', action: toggleDark },
-    { label: 'Animationen', checked: S.prefs.anim, action: () => { S.prefs.anim = !S.prefs.anim; savePrefs(); } },
-    { label: 'Mausrad zoomt (statt verschieben)', checked: S.prefs.wheel === 'zoom', action: () => { S.prefs.wheel = S.prefs.wheel === 'zoom' ? 'pan' : 'zoom'; savePrefs(); } },
+    { adv: true, label: 'Animationen', checked: S.prefs.anim, action: () => { S.prefs.anim = !S.prefs.anim; savePrefs(); } },
+    { adv: true, label: 'Mausrad zoomt (statt verschieben)', checked: S.prefs.wheel === 'zoom', action: () => { S.prefs.wheel = S.prefs.wheel === 'zoom' ? 'pan' : 'zoom'; savePrefs(); } },
   ],
   ai: () => aiAvailable() ? [
     { label: 'KI-Assistent…', icon: 'sparkles', kbd: 'Alt+G', action: openAI },
@@ -5521,6 +5565,7 @@ const MENUS = {
     { label: 'Über ' + APP, icon: 'help', action: openAbout },
   ],
 };
+const MENU_ADV = ['insert', 'format', 'ai'];
 const MENU_LABELS = { file: 'Datei', edit: 'Bearbeiten', insert: 'Einfügen', format: 'Format', view: 'Ansicht', ai: 'KI', help: 'Hilfe' };
 
 function addFloatAtCenter() {
@@ -5556,7 +5601,7 @@ const DROPDOWNS = {
     { label: 'Fokus', icon: 'focus', action: toggleFocusMode },
     { label: 'Ideen-Helfer', icon: 'bulb', sub: () => ideaItems(S.primary || S.map.root.id) },
   ],
-  menu: () => Object.entries(MENU_LABELS).filter(([k]) => k !== 'ai' || true).map(([k, l]) => ({ label: l, sub: MENUS[k] })),
+  menu: () => Object.entries(MENU_LABELS).filter(([k]) => (k !== 'ai' || aiAvailable()) && !(isSimple() && MENU_ADV.includes(k))).map(([k, l]) => ({ label: l, sub: MENUS[k] })),
 };
 
 function bindUI() {
@@ -5622,6 +5667,7 @@ function bindUI() {
     b.classList.add('open', 'menubtn');
     showMenu(DROPDOWNS[b.dataset.drop](), r.left, r.bottom + 4);
   }));
+  $$('.mode-switch [data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   $$('[data-cmd]').forEach(b => b.addEventListener('click', () => { const f = COMMANDS[b.dataset.cmd]; if (f) f(); }));
   $$('#panel-tabs button').forEach(b => b.addEventListener('click', () => openPanelTab(b.dataset.tab)));
 
@@ -5679,6 +5725,7 @@ function initCaps() {
   updateAIVisibility();
   if (DESK) $$('[data-menu="ai"]').forEach(b => { b.hidden = true; });
   if (!S.caps.inArtifact) return;
+  /*<claude*/
   const c = window.claude;
   c.use('downloads').then(d => { S.caps.downloads = d || null; }).catch(() => { });
   c.use('sample').then(async s => {
@@ -5687,6 +5734,7 @@ function initCaps() {
     updateAIVisibility();
   }).catch(() => { });
   Promise.all([c.use('db'), c.use('user')]).then(([db, user]) => { if (db && user) Cloud.init(db, user); }).catch(() => { });
+  /*claude>*/
 }
 
 function init() {

@@ -596,6 +596,7 @@ function applyIdeaSet(key, parentId = S.primary) {
   toast(`${set.name}: ${set.items.length} Themen hinzugefügt`);
 }
 
+/*<claude*/
 // ---------- KI-Assistent ----------
 const AI = { ctl: null };
 function aiAvailable() { return !!S.caps.sample; }
@@ -729,11 +730,21 @@ function openAI() {
 }
 function updateAIVisibility() { $$('.ai-only').forEach(el => { el.hidden = !aiAvailable(); }); }
 
+/*claude>*/
+/*<site
+// Website-Version: kein KI-Assistent
+function aiAvailable() { return false; }
+function openAI() { }
+function aiIdeas() { }
+function aiImprove() { }
+function aiSummarize() { }
+function updateAIVisibility() { $$('.ai-only').forEach(el => { el.hidden = true; }); }
+site>*/
 // ---------- Hilfe ----------
 const SHORTCUTS = [
   ['Themen', [['Tab', 'Unterthema einfügen'], ['Enter', 'Nebenthema einfügen'], ['Umschalt+Enter', 'Nebenthema davor'], ['Mod+Enter', 'Übergeordnetes Thema'], ['F2 / Leertaste / Tippen', 'Bearbeiten'], ['Umschalt+Enter (beim Tippen)', 'Zeilenumbruch'], ['Entf', 'Löschen'], ['Umschalt+Entf', 'Nur Thema löschen, Kinder behalten'], ['Mod+D', 'Duplizieren'], ['Doppelklick auf Fläche', 'Freies Thema']]],
   ['Navigation', [['Pfeiltasten', 'Zwischen Themen wechseln'], ['Umschalt+Pfeile', 'Auswahl erweitern'], ['Alt+↑ / Alt+↓', 'Thema verschieben'], ['Alt+← / Alt+→', 'Ebene höher / tiefer'], ['Mod+/', 'Ein-/Ausklappen'], ['Pos1', 'Zum Zentrum'], ['Mod+Umschalt+F', 'Fokus auf Zweig'], ['Esc', 'Auswahl aufheben / Modus beenden']]],
-  ['Inhalte', [['Alt+N', 'Notiz'], ['Alt+L / Mod+K', 'Link'], ['Alt+I', 'Bild'], ['Alt+E', 'Icons & Sticker'], ['Alt+T', 'Aufgabe umschalten'], ['Alt+1 … 6', 'Priorität (Alt+0 entfernt)'], ['Alt+P', 'Fortschritt +25 %'], ['Alt+R', 'Beziehung zeichnen'], ['Alt+B', 'Rahmen'], ['Alt+G', 'KI-Assistent']]],
+  ['Inhalte', [['Alt+N', 'Notiz'], ['Alt+L / Mod+K', 'Link'], ['Alt+I', 'Bild'], ['Alt+E', 'Icons & Sticker'], ['Alt+T', 'Aufgabe umschalten'], ['Alt+1 … 6', 'Priorität (Alt+0 entfernt)'], ['Alt+P', 'Fortschritt +25 %'], ['Alt+R', 'Beziehung zeichnen'], ['Alt+B', 'Rahmen']/*<claude*/, ['Alt+G', 'KI-Assistent']/*claude>*/]],
   ['Bearbeiten', [['Mod+Z', 'Rückgängig'], ['Mod+Y / Mod+Umschalt+Z', 'Wiederholen'], ['Mod+C / X / V', 'Kopieren, Ausschneiden, Einfügen'], ['Mod+A', 'Alles auswählen'], ['Mod+F', 'Suchen'], ['Mod+H', 'Ersetzen'], ['Mod+B / I / U', 'Fett, Kursiv, Unterstrichen']]],
   ['Ansicht & Datei', [['Mod+0', 'Alles einpassen'], ['Mod+1', 'Zoom 100 %'], ['Mod+Plus / Minus', 'Zoomen'], ['Mod+Mausrad', 'Zoomen'], ['Mausrad', 'Verschieben'], ['Umschalt+Ziehen', 'Mehrfachauswahl'], ['F5', 'Präsentation'], ['Mod+S', 'Version speichern'], ['Mod+O', 'Bibliothek'], ['Mod+E', 'Exportieren'], ['?', 'Diese Hilfe']]],
   ['Ziehen & Ablegen', [['Thema auf Thema', 'Als Unterthema einhängen'], ['Oberer/unterer Rand', 'Davor/danach einsortieren'], ['Alt+Ziehen', 'Frei verschieben'], ['Umschalt+Ziehen', 'Als freies Thema lösen'], ['Datei auf Fläche', 'Bild oder Mindmap importieren']]],
@@ -762,5 +773,5 @@ function openAbout() {
     openDialog({ title: 'Über ' + APP, icon: 'bulb', body: h('div', {}, h('p', {}, `${APP} ${DESK.version} – Mindmaps erstellen auf deinem PC: 9 Layouts, 14 Themes, Notizen, Aufgaben, Beziehungen, Rahmen, Präsentation, Gliederung, Versionen und viele Export-Formate.`), h('p', { class: 'muted small' }, 'Deine Mindmaps liegen in: ' + DESK.dataDir)), actions: [{ label: 'Datenordner öffnen', action: () => { DESK.openDataFolder(); } }, { label: 'OK', primary: true }] });
     return;
   }
-  openDialog({ title: 'Über ' + APP, icon: 'bulb', body: h('div', {}, h('p', {}, `${APP} ist ein Mindmap-Werkzeug im Browser: 9 Layouts, 14 Themes, Notizen, Aufgaben, Beziehungen, Rahmen, Präsentation, Gliederung, Versionen und zahlreiche Import- und Exportformate.`), h('p', { class: 'muted small' }, (S.caps.inArtifact ? 'Läuft auf claude.ai' : 'Läuft lokal im Browser') + ' · Daten: ' + (Cloud.ready ? 'Cloud-Speicher deines Kontos' : LS.ok ? 'Browser-Speicher' : 'nur im Arbeitsspeicher'))), actions: [{ label: 'OK', primary: true }] });
+  openDialog({ title: 'Über ' + APP, icon: 'bulb', body: h('div', {}, h('p', {}, `${APP} ist ein Mindmap-Werkzeug im Browser: 9 Layouts, 14 Themes, Notizen, Aufgaben, Beziehungen, Rahmen, Präsentation, Gliederung, Versionen und zahlreiche Import- und Exportformate.`), h('p', { class: 'muted small' }, (/*<claude*/S.caps.inArtifact ? 'Läuft auf claude.ai' : /*claude>*/'Läuft lokal im Browser') + ' · Daten: ' + (Cloud.ready ? 'Cloud-Speicher deines Kontos' : LS.ok ? 'Browser-Speicher' : 'nur im Arbeitsspeicher'))), actions: [{ label: 'OK', primary: true }] });
 }

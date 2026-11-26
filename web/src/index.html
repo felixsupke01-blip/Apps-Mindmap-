@@ -21,14 +21,18 @@
     <nav id="menubar" aria-label="Hauptmenü">
       <button type="button" class="menubtn" data-menu="file">Datei</button>
       <button type="button" class="menubtn" data-menu="edit">Bearbeiten</button>
-      <button type="button" class="menubtn" data-menu="insert">Einfügen</button>
-      <button type="button" class="menubtn" data-menu="format">Format</button>
+      <button type="button" class="menubtn adv" data-menu="insert">Einfügen</button>
+      <button type="button" class="menubtn adv" data-menu="format">Format</button>
       <button type="button" class="menubtn" data-menu="view">Ansicht</button>
-      <button type="button" class="menubtn" data-menu="ai">KI</button>
+      <!--<claude--><button type="button" class="menubtn adv" data-menu="ai">KI</button><!--claude>-->
       <button type="button" class="menubtn" data-menu="help">Hilfe</button>
     </nav>
     <button type="button" class="icon-btn mobile-menu" data-drop="menu" data-ic="menu" aria-label="Menü"></button>
     <div class="grow"></div>
+    <div class="mode-switch" role="group" aria-label="Funktionsumfang">
+      <button type="button" data-mode="simple" title="Nur die wichtigsten Funktionen">Simpel</button>
+      <button type="button" data-mode="advanced" title="Alle Funktionen">Erweitert</button>
+    </div>
     <div class="tb-group">
       <button type="button" class="icon-btn" id="btn-undo" data-cmd="undo" data-ic="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"></button>
       <button type="button" class="icon-btn" id="btn-redo" data-cmd="redo" data-ic="redo" title="Wiederholen (Strg+Y)" aria-label="Wiederholen"></button>
@@ -43,29 +47,29 @@
   <div id="toolbar" role="toolbar" aria-label="Werkzeuge">
     <button type="button" class="tool" data-cmd="child" data-ic="child" title="Unterthema (Tab)"><span>Unterthema</span></button>
     <button type="button" class="tool" data-cmd="sibling" data-ic="sibling" title="Nebenthema (Enter)"><span>Nebenthema</span></button>
-    <button type="button" class="tool hide-md lbl-opt" data-cmd="float" data-ic="float" title="Freies Thema (Doppelklick auf Fläche)"><span>Frei</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" data-cmd="float" data-ic="float" title="Freies Thema (Doppelklick auf Fläche)"><span>Frei</span></button>
     <i class="tb-sep"></i>
-    <button type="button" class="tool hide-md lbl-opt" data-cmd="relation" data-ic="relation" title="Beziehung (Alt+R)" data-needsel><span>Beziehung</span></button>
-    <button type="button" class="tool hide-md lbl-opt" data-cmd="boundary" data-ic="boundary" title="Rahmen (Alt+B)" data-needsel><span>Rahmen</span></button>
-    <i class="tb-sep hide-md"></i>
-    <button type="button" class="tool lbl-opt" data-cmd="note" data-ic="note" title="Notiz (Alt+N)" data-needsel><span>Notiz</span></button>
-    <button type="button" class="tool hide-md lbl-opt" data-cmd="link" data-ic="link" title="Link (Alt+L)" data-needsel><span>Link</span></button>
-    <button type="button" class="tool hide-md lbl-opt" data-cmd="image" data-ic="image" title="Bild (Alt+I)"><span>Bild</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" data-cmd="relation" data-ic="relation" title="Beziehung (Alt+R)" data-needsel><span>Beziehung</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" data-cmd="boundary" data-ic="boundary" title="Rahmen (Alt+B)" data-needsel><span>Rahmen</span></button>
+    <i class="tb-sep adv hide-md"></i>
+    <button type="button" class="tool adv lbl-opt" data-cmd="note" data-ic="note" title="Notiz (Alt+N)" data-needsel><span>Notiz</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" data-cmd="link" data-ic="link" title="Link (Alt+L)" data-needsel><span>Link</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" data-cmd="image" data-ic="image" title="Bild (Alt+I)"><span>Bild</span></button>
     <button type="button" class="tool lbl-opt" data-cmd="emoji" data-ic="smile" title="Icons & Sticker (Alt+E)" data-needsel><span>Icons</span></button>
     <button type="button" class="tool lbl-opt" data-cmd="task" data-ic="task" title="Aufgabe (Alt+T)" data-needsel><span>Aufgabe</span></button>
-    <button type="button" class="tool lbl-opt" data-drop="priority" data-ic="flag" title="Priorität (Alt+1…6)" data-needsel><span>Priorität</span></button>
+    <button type="button" class="tool adv lbl-opt" data-drop="priority" data-ic="flag" title="Priorität (Alt+1…6)" data-needsel><span>Priorität</span></button>
     <i class="tb-sep"></i>
-    <button type="button" class="tool hide-md lbl-opt" id="btn-focus" data-cmd="focus" data-ic="focus" title="Fokus auf Zweig (Strg+Umschalt+F)"><span>Fokus</span></button>
-    <button type="button" class="tool show-md" data-drop="more" data-ic="menu" title="Mehr"><span>Mehr</span></button>
+    <button type="button" class="tool adv hide-md lbl-opt" id="btn-focus" data-cmd="focus" data-ic="focus" title="Fokus auf Zweig (Strg+Umschalt+F)"><span>Fokus</span></button>
+    <button type="button" class="tool adv show-md" data-drop="more" data-ic="menu" title="Mehr"><span>Mehr</span></button>
     <div class="grow"></div>
     <button type="button" class="tool drop" data-drop="layout" data-ic="layout" title="Layout"><span id="tb-layout-label">Layout</span></button>
     <button type="button" class="tool drop" data-drop="theme" data-ic="palette" title="Theme"><span id="tb-theme-label">Theme</span></button>
-    <button type="button" class="tool ai-only accent" data-cmd="ai" data-ic="sparkles" title="KI-Assistent (Alt+G)" hidden><span>KI</span></button>
+    <!--<claude--><button type="button" class="tool ai-only accent" data-cmd="ai" data-ic="sparkles" title="KI-Assistent (Alt+G)" hidden><span>KI</span></button><!--claude>-->
     <i class="tb-sep"></i>
     <button type="button" class="icon-btn" data-cmd="search" data-ic="search" title="Suchen (Strg+F)" aria-label="Suchen"></button>
-    <button type="button" class="icon-btn" id="btn-outline" data-cmd="outline" data-ic="outline" title="Gliederung" aria-label="Gliederung"></button>
-    <button type="button" class="icon-btn" id="btn-panel" data-cmd="panel" data-ic="panel" title="Format-Seitenleiste" aria-label="Format-Seitenleiste"></button>
-    <button type="button" class="icon-btn" data-cmd="present" data-ic="play" title="Präsentation (F5)" aria-label="Präsentation"></button>
+    <button type="button" class="icon-btn adv" id="btn-outline" data-cmd="outline" data-ic="outline" title="Gliederung" aria-label="Gliederung"></button>
+    <button type="button" class="icon-btn adv" id="btn-panel" data-cmd="panel" data-ic="panel" title="Format-Seitenleiste" aria-label="Format-Seitenleiste"></button>
+    <button type="button" class="icon-btn adv" data-cmd="present" data-ic="play" title="Präsentation (F5)" aria-label="Präsentation"></button>
     <button type="button" class="icon-btn hide-sm" data-cmd="fullscreen" data-ic="maximize" title="Vollbild" aria-label="Vollbild"></button>
   </div>
 

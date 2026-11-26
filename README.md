@@ -6,6 +6,7 @@ Mindmap-Werkzeug mit 9 Layouts (Mindmap, Logik, Organigramm, Baum, Radial, Zeits
 
 | Ordner | Inhalt |
 |---|---|
+| `site/` | **Website-Version** zum Hochladen: `site/index.html` ist eine einzige Datei ohne Anmeldung, ohne KI, ohne Verbindungen zu externen Diensten (auch keine Google-Schriften). |
 | `web/` | Die App. `web/mindmap.html` ist eine fertige Einzeldatei – im Browser öffnen, läuft offline. |
 | `web/src/` | Quellcode (HTML, CSS, JavaScript-Module). |
 | `desktop/` | Windows-Programm (Electron) auf Basis derselben App. |
@@ -18,6 +19,19 @@ node build.js
 ```
 
 Erzeugt `web/mindmap.html` aus `web/src/`.
+
+Website-Version bauen (entfernt alle claude.ai-Teile und externen Schriften):
+
+```bash
+cd web
+node build.js --site
+```
+
+Erzeugt `site/index.html`. Diese Datei auf einen beliebigen Webspace hochladen oder GitHub Pages auf den Ordner `site/` zeigen lassen.
+
+### Modus „Simpel“ und „Erweitert“
+
+Oben rechts wechselt man zwischen **Simpel** (Unterthema, Nebenthema, Icons, Aufgaben, Layout, Theme, Suche, Export als PNG/PDF/Markdown/Datei) und **Erweitert** (alle Funktionen: Beziehungen, Rahmen, Notizen, Links, Bilder, Prioritäten, Fokus, Gliederung, Format-Seitenleiste, Präsentation, Versionen, alle Export-Formate …). Die Wahl wird im Browser gespeichert; neu ist „Simpel“ eingestellt.
 
 ## Windows-Programm bauen
 

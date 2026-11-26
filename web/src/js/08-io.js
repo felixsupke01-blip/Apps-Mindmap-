@@ -241,6 +241,7 @@ function openExport() {
   const textFmt = { md: toMarkdown, txt: () => toIndentedText(S.map.root, 0, { notes: true }), opml: toOPML, mm: toFreeMind, mmd: toMermaid, csv: toCSV, json: toJSON, svg: () => buildExportSVG(opt).svg };
   const grid = h('div', { class: 'export-grid' });
   cards.forEach(([k, t, d, ic]) => {
+    if (isSimple() && !['png', 'pdf', 'json', 'md'].includes(k)) return;
     const card = h('div', { class: 'exp-card' },
       h('div', { class: 'exp-ic', html: icon(ic, 22) }),
       h('div', { class: 'exp-t' }, h('b', {}, t), h('span', {}, d)),

@@ -79,7 +79,10 @@ function hideMenus() { menuStack.forEach(m => m.remove()); menuStack = []; $$('.
 function showMenu(items, x, y, opt = {}) {
   if (!opt.sub) hideMenus();
   const m = h('div', { class: 'menu', role: 'menu' });
-  items.filter(Boolean).forEach(it => {
+  // Im Modus „Simpel“ erweiterte Einträge ausblenden, doppelte Trennlinien entfernen
+  const vis = items.filter(Boolean).filter(it => !it.hidden && !(isSimple() && it.adv) && !(!isSimple() && it.simple));
+  items = vis.filter((it, i) => !it.sep || (i > 0 && i < vis.length - 1 && !vis[i - 1].sep));
+  items.forEach(it => {
     if (it.sep) { m.appendChild(h('div', { class: 'menu-sep' })); return; }
     if (it.head) { m.appendChild(h('div', { class: 'menu-head' }, it.head)); return; }
     if (it.hidden) return;
@@ -225,6 +228,7 @@ const toggle = (id, label, on, onChange) => {
 // ---------- Seitenleiste rechts ----------
 let panelTab = 'style', panelKey = '';
 function openPanelTab(tab) {
+  if (isSimple()) { toast('Diese Einstellungen gibt es im Modus „Erweitert“ (oben rechts umschalten).'); return; }
   panelTab = tab;
   if (!S.prefs.panel) { S.prefs.panel = true; savePrefs(); applyLayoutPrefs(); }
   updatePanel(true);
@@ -668,7 +672,17 @@ function afterRender() {
   document.title = `${S.map.title} – ${APP}`;
 }
 
+function setMode(m) {
+  hideMenus();
+  S.prefs.mode = m;
+  savePrefs();
+  applyLayoutPrefs();
+  setTimeout(() => applyView(), 60);
+  toast(m === 'advanced' ? 'Erweitert: alle Funktionen sind eingeblendet' : 'Simpel: nur die wichtigsten Funktionen');
+}
 function applyLayoutPrefs() {
+  document.body.classList.toggle('simple', isSimple());
+  $$('.mode-switch [data-mode]').forEach(b => { const on = (b.dataset.mode === 'advanced') !== isSimple(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   const app = $('#app');
   app.classList.toggle('with-outline', !!S.prefs.outline);
   app.classList.toggle('with-panel', !!S.prefs.panel);

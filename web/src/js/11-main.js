@@ -23,7 +23,7 @@ const DROPDOWNS = {
     { label: 'Fokus', icon: 'focus', action: toggleFocusMode },
     { label: 'Ideen-Helfer', icon: 'bulb', sub: () => ideaItems(S.primary || S.map.root.id) },
   ],
-  menu: () => Object.entries(MENU_LABELS).filter(([k]) => k !== 'ai' || true).map(([k, l]) => ({ label: l, sub: MENUS[k] })),
+  menu: () => Object.entries(MENU_LABELS).filter(([k]) => (k !== 'ai' || aiAvailable()) && !(isSimple() && MENU_ADV.includes(k))).map(([k, l]) => ({ label: l, sub: MENUS[k] })),
 };
 
 function bindUI() {
@@ -89,6 +89,7 @@ function bindUI() {
     b.classList.add('open', 'menubtn');
     showMenu(DROPDOWNS[b.dataset.drop](), r.left, r.bottom + 4);
   }));
+  $$('.mode-switch [data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   $$('[data-cmd]').forEach(b => b.addEventListener('click', () => { const f = COMMANDS[b.dataset.cmd]; if (f) f(); }));
   $$('#panel-tabs button').forEach(b => b.addEventListener('click', () => openPanelTab(b.dataset.tab)));
 
@@ -146,6 +147,7 @@ function initCaps() {
   updateAIVisibility();
   if (DESK) $$('[data-menu="ai"]').forEach(b => { b.hidden = true; });
   if (!S.caps.inArtifact) return;
+  /*<claude*/
   const c = window.claude;
   c.use('downloads').then(d => { S.caps.downloads = d || null; }).catch(() => { });
   c.use('sample').then(async s => {
@@ -154,6 +156,7 @@ function initCaps() {
     updateAIVisibility();
   }).catch(() => { });
   Promise.all([c.use('db'), c.use('user')]).then(([db, user]) => { if (db && user) Cloud.init(db, user); }).catch(() => { });
+  /*claude>*/
 }
 
 function init() {
